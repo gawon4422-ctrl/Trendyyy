@@ -1,0 +1,6 @@
+{
+  "name": "Trendy",
+  "description": "20대를 위한 힙한 플랫폼 간 핫 아이템 큐레이션 및 포토 후기 커뮤니티",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

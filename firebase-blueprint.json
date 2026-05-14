@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Item": {
+      "title": "Item",
+      "description": "Trending items curated from various platforms",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the product" },
+        "platform": { "type": "string", "description": "Platform where the item is from (e.g., Musinsa, Zigzag, etc.)" },
+        "price": { "type": "number", "description": "Current price of the item" },
+        "imageUrl": { "type": "string", "description": "URL of the item image" },
+        "description": { "type": "string", "description": "Brief description of the item" },
+        "buyUrl": { "type": "string", "description": "External redirect link for purchase" },
+        "category": { "type": "string", "description": "Category of the item (e.g., Fashion, Tech, Living)" },
+        "trendScore": { "type": "number", "description": "Popularity score (0-100)" }
+      },
+      "required": ["name", "platform", "price", "imageUrl", "buyUrl"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User reviews for a specific trending item",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "description": "ID of the item being reviewed" },
+        "userId": { "type": "string", "description": "UID of the reviewer" },
+        "userName": { "type": "string", "description": "Display name of the reviewer" },
+        "userImage": { "type": "string", "description": "Avatar URL of the reviewer" },
+        "photoUrl": { "type": "string", "description": "URL of the photo uploaded by the user" },
+        "comment": { "type": "string", "description": "Review text content" },
+        "rating": { "type": "number", "description": "Rating score (1-5)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of the review" }
+      },
+      "required": ["itemId", "userId", "photoUrl", "comment", "rating", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" }
+      },
+      "required": ["displayName", "email"]
+    }
+  },
+  "firestore": {
+    "items": {
+      "schema": "Item",
+      "description": "Collection of curated trending items"
+    },
+    "reviews": {
+      "schema": "Review",
+      "description": "Collection of user-generated reviews"
+    },
+    "users": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    }
+  }
+}

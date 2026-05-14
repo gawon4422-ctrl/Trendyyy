@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-accent-magenta: #FF00E5;
+  --color-accent-cyan: #00F0FF;
+  --color-dirty-white: #F8F8F8;
+  --color-pitch-black: #050505;
+}
+
+@layer base {
+  body {
+    @apply bg-pitch-black text-dirty-white font-sans selection:bg-accent-cyan selection:text-pitch-black;
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tighter italic uppercase;
+  }
+}
+
+@layer utilities {
+  .bg-immersive-gradient {
+    @apply bg-gradient-to-tr from-accent-magenta to-accent-cyan;
+  }
+  
+  .text-glow-cyan {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+  }
+}
+
+/* Marquee animation for the hip vibe */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  animation: marquee 25s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-accent-cyan/30 hover:bg-accent-cyan;
+}
